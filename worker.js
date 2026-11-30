@@ -92,7 +92,7 @@ const LINEAR_TTL = 5 * 60 * 1000;
 let LINEAR_MEMO = null;            // { ts, body }
 const LINEAR_QUERY = `query($after:String){ issues(first:250, after:$after, includeArchived:false){
   pageInfo{ hasNextPage endCursor }
-  nodes{ identifier title url updatedAt completedAt state{ name type } project{ id name } team{ key name } } } }`;
+  nodes{ identifier title url updatedAt completedAt state{ name type } project{ id name } team{ key name } assignee{ name displayName } } } }`;
 
 async function linearEstado(key) {
   const proyectos = {};
@@ -118,7 +118,8 @@ async function linearEstado(key) {
       p.porTipo[tipo] = (p.porTipo[tipo] || 0) + 1;
       p.porEstado[i.state.name] = (p.porEstado[i.state.name] || 0) + 1;
       p.issues.push({ id: i.identifier, t: i.title, u: i.url, st: i.state.name, tipo, eq: i.team && i.team.key,
-                      c: i.completedAt || null });   // c = fecha de cierre (panel-devs: hechos por semana)
+                      c: i.completedAt || null,      // c = fecha de cierre (panel-devs: hechos por semana)
+                      a: i.assignee ? (i.assignee.displayName || i.assignee.name) : null });   // a = asignado en Linear
     }
     if (!j.data.issues.pageInfo.hasNextPage) break;
     after = j.data.issues.pageInfo.endCursor;
