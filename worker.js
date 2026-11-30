@@ -233,9 +233,9 @@ export default {
         const key = path.split('/')[3];
         if (!env.PANEL_STATE) return jsonResponse({ error:'KV no configurado' }, 500, request);
         const body = await request.json();
-        // limite de tamano razonable (~25KB)
+        // limite de tamano: 200KB (30/11: panel-devs sigue las ~2.000 tarjetas de STAGING y 25KB no alcanzaba)
         const str = JSON.stringify(body);
-        if (str.length > 25000) return jsonResponse({ error:'payload demasiado grande' }, 413, request);
+        if (str.length > 200000) return jsonResponse({ error:'payload demasiado grande' }, 413, request);
         await env.PANEL_STATE.put(key, str);
         return jsonResponse({ ok:true, size: str.length }, 200, request);
       }
