@@ -26,7 +26,7 @@
 2. Click en **"Settings"** > **"Variables and Secrets"**
 3. Click en **"Add"**
 4. Nombre: `CLICKUP_API_TOKEN`
-5. Valor: `pk_174607180_S9C9W7ZLISP63DP08BYRL46EHXWMD78C`
+5. Valor: tu token personal de ClickUp (nunca lo escribas en el repo)
 6. Click en **"Encrypt"** (para que quede seguro)
 7. Click en **"Deploy"**
 
